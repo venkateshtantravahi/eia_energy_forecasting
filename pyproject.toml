@@ -1,0 +1,35 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "eia_energy_forecasting"
+version = "0.0.1"
+description = "An end-to-end time series project focused on forecasting monthly U.S. retail electricity sales using data from the EIA API. The project covers data ingestion, exploratory data analysis, feature engineering, and the training and evaluation of forecasting models"
+authors = [
+  { name = "VenkateshTantravahi" },
+]
+license = { file = "LICENSE" }
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License"
+]
+requires-python = "~=3.11.0"
+
+[tool.black]
+line-length = 99
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.venv
+)/
+'''
+
+[tool.isort]
+profile = "black"
+known_first_party = ["eia_energy_forecasting"]
+force_sort_within_sections = true
+
+
